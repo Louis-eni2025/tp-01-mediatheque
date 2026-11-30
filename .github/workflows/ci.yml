@@ -27,8 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: tests-unitaires
     env:
-      MEDIATHEQUE_DB_URL: production
-      MEDIATHEQUE_DB_USER: production
+      MEDIATHEQUE_DB_URL: jdbc:postgresql://localhost:5432/mediatheque
+      MEDIATHEQUE_DB_USER: mediatheque
       MEDIATHEQUE_DB_PASSWORD: postgres
     services:
       postgres:
