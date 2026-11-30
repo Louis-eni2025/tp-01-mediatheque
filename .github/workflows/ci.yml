@@ -22,3 +22,37 @@ jobs:
       # Enfin, lancer les tests unitaires
       - name: Tests unitaires
         run: ./mvnw test
+  tests-integration:
+    name: tests-integration
+    runs-on: ubuntu-latest
+    needs: tests-unitaires
+    services:
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_USER: mediatheque
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: mediatheque
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mediatheque -d mediatheque"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v7
+
+      # Puis installer le JDK
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # Enfin, lancer les tests unitaires
+      - name: Tests unitaires
+        env:
+          MEDIATHEQUE_DB_URL: jdbc:postgresql://localhost:5432/mediatheque
+          MEDIATHEQUE_DB_USER: mediatheque
+          MEDIATHEQUE_DB_PASSWORD: postgres
+        run: ./mvnw integration-test verify
