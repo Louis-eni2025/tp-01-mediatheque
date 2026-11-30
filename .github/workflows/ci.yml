@@ -33,8 +33,10 @@ jobs:
           POSTGRES_USER: mediatheque
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: mediatheque
+        ports:
+          - 5432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U mediatheque -d mediatheque"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
