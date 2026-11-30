@@ -26,10 +26,6 @@ jobs:
     name: tests-integration
     runs-on: ubuntu-latest
     needs: tests-unitaires
-    env:
-      MEDIATHEQUE_DB_URL: jdbc:postgresql://localhost:5432/mediatheque
-      MEDIATHEQUE_DB_USER: mediatheque
-      MEDIATHEQUE_DB_PASSWORD: postgres
     services:
       postgres:
         image: postgres
@@ -51,4 +47,8 @@ jobs:
 
       # Enfin, lancer les tests unitaires
       - name: Tests unitaires
+        env:
+          MEDIATHEQUE_DB_URL: jdbc:postgresql://localhost:5432/mediatheque
+          MEDIATHEQUE_DB_USER: mediatheque
+          MEDIATHEQUE_DB_PASSWORD: postgres
         run: ./mvnw integration-test verify
